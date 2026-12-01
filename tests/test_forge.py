@@ -35,6 +35,7 @@ from etsy_pod_forge.listing_synthesizer import (
     synthesize_listing,
     sanitize_tags,
     clamp_title,
+    compare_cadre_margins,
     ProfitMetrics,
     CADRE_SPECS,
 )
@@ -108,6 +109,23 @@ class TestEtsyListingSynthesizer(unittest.TestCase):
         metrics = ProfitMetrics.calculate(34.99, 12.50)
         self.assertEqual(metrics.net_profit, 18.72)
         self.assertEqual(metrics.margin_percent, 53.5)
+
+    def test_compare_cadre_margins_ranks_all_five(self):
+        table = compare_cadre_margins()
+        self.assertEqual(table["count"], 5)
+        self.assertEqual(len(table["rows"]), 5)
+        nets = [r["net_profit"] for r in table["rows"]]
+        self.assertEqual(nets, sorted(nets, reverse=True))
+        self.assertEqual(table["best_cadre"], table["rows"][0]["cadre"])
+        apparel = next(r for r in table["rows"] if r["cadre"] == "apparel")
+        self.assertEqual(apparel["net_profit"], 13.97)
+
+    def test_compare_cadre_margins_overrides_and_rejection(self):
+        table = compare_cadre_margins(retail_overrides={"mugs": 99.99}, offsite_ads_rate=0.15)
+        self.assertEqual(table["rows"][0]["cadre"], "mugs")
+        self.assertLess(table["rows"][0]["net_profit"], 99.99)
+        with self.assertRaises(ValueError):
+            compare_cadre_margins(retail_overrides={"mugs": "free"})
 
 
 class TestCanvasGenerator(unittest.TestCase):
@@ -265,6 +283,19 @@ class TestServerAndApiEndpoints(unittest.TestCase):
             self.assertLessEqual(len(listing["title"]), 140)
             self.assertEqual(len(listing["tags"]), 13)
             self.assertEqual(listing["profit"]["retail_price"], 26.99)
+
+    def test_compare_margins_post(self):
+        url = f"http://127.0.0.1:{self.port}/api/compare-margins"
+        payload = json.dumps({"offsite_ads_rate": 0}).encode("utf-8")
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=3.0) as resp:
+            self.assertEqual(resp.status, 200)
+            data = json.loads(resp.read().decode("utf-8"))
+            self.assertTrue(data["success"])
+            self.assertEqual(data["count"], 5)
+            self.assertIn(data["best_cadre"], ("apparel", "mugs", "totes", "wall_art", "crafting"))
+            nets = [r["net_profit"] for r in data["rows"]]
+            self.assertEqual(nets, sorted(nets, reverse=True))
 
     def test_export_kit_zip(self):
         url = f"http://127.0.0.1:{self.port}/api/export-kit"

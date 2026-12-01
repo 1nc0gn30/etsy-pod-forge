@@ -1,4 +1,4 @@
-"""Zero-Dependency JSON-RPC 2.0 Stdio MCP Server for Etsy POD Forge (v2.6.0).
+"""Zero-Dependency JSON-RPC 2.0 Stdio MCP Server for Etsy POD Forge (v2.7.0).
 
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 Exposes 6 Print-on-Demand tools over stdio (JSON-RPC 2.0):

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "etsy-pod-forge"
-version = "2.6.0"
+version = "2.7.0"
 description = "300-DPI Print-on-Demand Canvas Generator, Lifestyle Mockup Engine, Etsy Listing Synthesizer & 6-Tool Stdio MCP Server"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -1,4 +1,4 @@
-"""Comprehensive L1 Security, L2 Economics/MCP, and CLI Regression Suite (v2.6.0).
+"""Comprehensive L1 Security, L2 Economics/MCP, and CLI Regression Suite (v2.7.0).
 
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 """

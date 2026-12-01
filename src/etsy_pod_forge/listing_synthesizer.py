@@ -514,3 +514,44 @@ def synthesize_listing(
         profit=profit,
         seo_score=seo_score,
     )
+
+
+def compare_cadre_margins(
+    retail_overrides: Optional[Dict[str, float]] = None,
+    production_cost: Optional[float] = None,
+    shipping_charged: float = 0.0,
+    shipping_cost: Optional[float] = None,
+    offsite_ads_rate: float = 0.0,
+) -> Dict[str, Any]:
+    """Rank all 5 cadres by net profit at default (or overridden) economics."""
+    overrides = retail_overrides if isinstance(retail_overrides, dict) else {}
+    rows = []
+    for key in sorted(CADRE_SPECS.keys()):
+        spec = CADRE_SPECS[key]
+        try:
+            retail = float(overrides.get(key, spec["default_retail"]))
+        except (TypeError, ValueError):
+            raise ValueError(f"retail override for '{key}' must be numeric")
+        prod = spec["default_production"] if production_cost is None else float(production_cost)
+        ship_out = spec.get("default_shipping_cost", 0.0) if shipping_cost is None else float(shipping_cost)
+        metrics = ProfitMetrics.calculate(
+            retail=retail,
+            production=float(prod),
+            shipping_charged=float(shipping_charged),
+            shipping_cost=float(ship_out),
+            offsite_ads_rate=float(offsite_ads_rate),
+        )
+        rows.append(
+            {
+                "cadre": key,
+                "name": spec["name"],
+                "retail_price": metrics.retail_price,
+                "production_cost": metrics.production_cost,
+                "net_profit": metrics.net_profit,
+                "margin_percent": metrics.margin_percent,
+                "roi_percent": metrics.roi_percent,
+                "break_even_price": metrics.break_even_price,
+            }
+        )
+    rows.sort(key=lambda r: (-r["net_profit"], r["cadre"]))
+    return {"rows": rows, "best_cadre": rows[0]["cadre"] if rows else None, "count": len(rows)}

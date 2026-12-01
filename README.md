@@ -1,4 +1,4 @@
-# Etsy POD Forge (`v2.6.0`)
+# Etsy POD Forge (`v2.7.0`)
 
 ![Etsy POD Forge Banner](banner.png)
 

@@ -1,5 +1,5 @@
 /**
- * Etsy POD Forge v2.6.0 — Live :8107 Client & 100%-In-Browser Offline Fallback Engine
+ * Etsy POD Forge v2.7.0 — Live :8107 Client & 100%-In-Browser Offline Fallback Engine
  * Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
  * Zero external CDN dependencies, zero innerHTML XSS sinks, full Dual-Theme support.
  */
@@ -787,6 +787,67 @@
       copyText(JSON.stringify(state.lastListing || {}, null, 2), 'Listing JSON');
     });
     $('btnCopySolana').addEventListener('click', () => copyText(SOLANA_ADDRESS, 'Solana Tip Address'));
+
+    async function renderCadreComparison() {
+      const host = $('cadre-compare-result');
+      while (host.firstChild) host.removeChild(host.firstChild);
+      let table = null;
+      try {
+        const resp = await fetch('/api/compare-margins', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.success && Array.isArray(data.rows)) table = data;
+        }
+      } catch (e) {}
+      if (!table) {
+        const rows = Object.keys(FALLBACK_CADRES).map((k) => {
+          const s = FALLBACK_CADRES[k];
+          const p = calcProfitLocal(s.default_retail, s.default_production, 0, s.default_shipping_cost || 0, state.offsiteAdsRate || 0);
+          return { cadre: k, name: s.name, retail_price: p.retail_price, net_profit: p.net_profit, margin_percent: p.margin_percent, roi_percent: p.roi_percent, break_even_price: p.break_even_price };
+        }).sort((a, b) => b.net_profit - a.net_profit);
+        table = { rows, best_cadre: rows.length ? rows[0].cadre : null, count: rows.length, offline: true };
+      }
+      const title = document.createElement('div');
+      title.className = 'eyebrow';
+      title.textContent = 'Cadre Profit Showdown' + (table.offline ? ' (offline estimates)' : ' (live :8107 economics)') + (table.best_cadre ? ' — Best: ' + table.best_cadre : '');
+      host.appendChild(title);
+      const wrap = document.createElement('div');
+      wrap.className = 'cmp-wrap';
+      const tbl = document.createElement('table');
+      tbl.className = 'cmp-table';
+      tbl.setAttribute('aria-label', 'Cadre profit comparison');
+      const head = document.createElement('thead');
+      const hr = document.createElement('tr');
+      ['Cadre', 'Retail', 'Net / Order', 'Margin', 'ROI', 'Break-Even'].forEach((h) => {
+        const th = document.createElement('th');
+        th.textContent = h;
+        hr.appendChild(th);
+      });
+      head.appendChild(hr);
+      tbl.appendChild(head);
+      const body = document.createElement('tbody');
+      table.rows.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        if (idx === 0) tr.className = 'best';
+        [['' + (r.name || r.cadre), null], ['$' + Number(r.retail_price).toFixed(2), null], ['$' + Number(r.net_profit).toFixed(2), Number(r.net_profit) >= 0 ? 'pos' : 'neg'], [Number(r.margin_percent).toFixed(1) + '%', null], [Number(r.roi_percent).toFixed(1) + '%', null], ['$' + Number(r.break_even_price).toFixed(2), null]].forEach(([text, cls]) => {
+          const td = document.createElement('td');
+          td.textContent = text;
+          if (cls) td.className = cls;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      tbl.appendChild(body);
+      wrap.appendChild(tbl);
+      host.appendChild(wrap);
+      showToast('Ranked ' + table.rows.length + ' cadres by net profit');
+    }
+    const cmpBtn = $('btn-compare-cadres');
+    if (cmpBtn) cmpBtn.addEventListener('click', renderCadreComparison);
 
     // Prompt vault filters
     document.querySelectorAll('#promptCadreFilters [data-pcadre]').forEach((btn) => {

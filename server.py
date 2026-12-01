@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etsy POD Forge (v2.6.0) — Root Server Launcher.
+"""Etsy POD Forge (v2.7.0) — Root Server Launcher.
 
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 100% Python Standard Library + Pillow.

@@ -1,5 +1,5 @@
 # Motion Graphics & Product Showreel Blueprint
-## Product: Etsy POD Forge (v2.6.0) — 300-DPI Print Canvas, Mockup & Listing Studio
+## Product: Etsy POD Forge (v2.7.0) — 300-DPI Print Canvas, Mockup & Listing Studio
 **Entity**: Neal Frazier Tech (`@1nc0gn30`) • **Platform**: NullAI Platform
 **Format**: 15s Product Showreel & 30s Walkthrough Script
 
@@ -35,7 +35,7 @@ One-click Master ZIP Kit exports print PNG, lifestyle JPEG, listing text, and JS
 
 [SCENE 4: 11.5s – 15.0s] — OPEN-ACCESS STUDIO & 6 MCP TOOLS
 Terminal pane reveals 6 stdio MCP tools (`pod_list_cadres` through `pod_search_prompts`) and 53 curated prompt recipes.
-Title card: "ETSY POD FORGE v2.6.0 — 100% FREE & OPEN-ACCESS".
+Title card: "ETSY POD FORGE v2.7.0 — 100% FREE & OPEN-ACCESS".
 Footer lockup: "Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform".
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "etsy-pod-forge",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "300-DPI Print-on-Demand Canvas Generator, Lifestyle Mockup Engine, 13-Tag Etsy SEO & Margin Studio, and 6-Tool Stdio MCP Server",
   "main": "public/forge_engine.js",
   "homepage": "https://etsy-pod.nullai.tech",

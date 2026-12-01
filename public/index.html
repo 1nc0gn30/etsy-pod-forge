@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Etsy POD Forge v2.6.0 — 300-DPI Print Canvas, Mockup &amp; SEO Studio</title>
+  <title>Etsy POD Forge v2.7.0 — 300-DPI Print Canvas, Mockup &amp; SEO Studio</title>
   <meta name="description" content="Local 300-DPI Print-on-Demand canvas generator, 1400px lifestyle mockup engine, 140-char &amp; 13-tag Etsy SEO synthesizer, 0%/12%/15% Offsite Ads margin calculator, 53-recipe prompt vault, and 6 stdio MCP tools.">
   <meta name="author" content="Neal Frazier Tech (@1nc0gn30)">
   <meta name="robots" content="index, follow">
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="/icon.png">
 
   <!-- OpenGraph & Twitter Card -->
-  <meta property="og:title" content="Etsy POD Forge v2.6.0 — 300-DPI Print Canvas, Mockup &amp; SEO Studio">
+  <meta property="og:title" content="Etsy POD Forge v2.7.0 — 300-DPI Print Canvas, Mockup &amp; SEO Studio">
   <meta property="og:description" content="Generate 300-DPI transparent PNGs, 1400px lifestyle mockups, 13-tag Etsy listings, 0%/12%/15% Offsite Ads margin models, and Master ZIP Kits locally.">
   <meta property="og:url" content="https://etsy-pod.nullai.tech/">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Etsy POD Forge v2.6.0 — 300-DPI Print Canvas &amp; Mockup Studio">
+  <meta name="twitter:title" content="Etsy POD Forge v2.7.0 — 300-DPI Print Canvas &amp; Mockup Studio">
   <meta name="twitter:description" content="5 POD cadres, 300-DPI RGBA print canvases, lifestyle mockups, 13-tag SEO, 0%/12%/15% Offsite Ads math, 53-recipe prompt vault, and 6 MCP tools.">
   <meta name="twitter:image" content="https://etsy-pod.nullai.tech/og-image.png">
 
@@ -32,7 +32,7 @@
         "@type": ["WebApplication", "SoftwareApplication"],
         "@id": "https://etsy-pod.nullai.tech/#app",
         "name": "Etsy POD Forge",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://etsy-pod.nullai.tech/",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Linux, macOS, Windows, Modern Browsers",
@@ -60,7 +60,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What print-on-demand assets does Etsy POD Forge v2.6.0 generate?",
+            "name": "What print-on-demand assets does Etsy POD Forge v2.7.0 generate?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Etsy POD Forge generates 300-DPI transparent RGBA PNG canvases across 5 cadres (apparel 4500x5400, mugs 2000x2000, totes 3600x3600, wall art 4500x6000, crafting 3600x3600), 1400px-1600px lifestyle JPEG mockups, compliant 140-character titles with 13 unique <=20-character tags, and Master ZIP export kits."
@@ -543,6 +543,14 @@
     }
     .kpi-value.good { color: var(--emerald); }
     .kpi-value.bad { color: var(--danger); }
+    .cmp-wrap { overflow-x: auto; margin-top: 8px; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 560px; }
+    .cmp-table th { text-align: left; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .cmp-table td { padding: 8px; border-bottom: 1px solid var(--border-subtle); color: var(--ink); white-space: nowrap; }
+    .cmp-table tr.best td { font-weight: 700; }
+    .cmp-table tr.best td:first-child { border-left: 3px solid var(--emerald); }
+    .cmp-table td.neg { color: var(--danger); }
+    .cmp-table td.pos { color: var(--emerald); }
     .kpi-sub {
       font-family: var(--font-mono);
       font-size: 0.74rem;
@@ -698,7 +706,7 @@
         <img class="brand-icon" src="/icon.png" alt="Etsy POD Forge 300-DPI press emblem" width="38" height="38">
         <div class="brand-text">
           <h1 class="brand-title">Etsy POD Forge</h1>
-          <span class="badge">v2.6.0</span>
+          <span class="badge">v2.7.0</span>
           <span id="daemonStatusBadge" class="badge badge-live">LOCAL STUDIO</span>
         </div>
       </div>
@@ -843,6 +851,10 @@
                 <div class="kpi-value" id="valGross">$34.99</div>
                 <div class="kpi-sub" id="valCogs">COGS: $12.50</div>
               </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-secondary" id="btn-compare-cadres" title="Rank all 5 cadres by net profit at default economics">Compare All 5 Cadres</button>
+              <div id="cadre-compare-result" style="margin-top:10px;"></div>
             </div>
           </article>
 

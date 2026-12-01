@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Executable CLI launcher for etsy-pod-forge (v2.6.0).
+"""Executable CLI launcher for etsy-pod-forge (v2.7.0).
 
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 Zero hardcoded home-directory paths; resolves ZOTH_REPO_DIR -> relative -> /opt/etsy-pod-forge -> Path.home().
@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import List
 
 TOOL_NAME = "etsy-pod-forge"
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 LOCAL_PORT = 8107
 SUBCOMMANDS = [
     "generate",

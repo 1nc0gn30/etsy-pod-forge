@@ -1,4 +1,4 @@
-"""Hardened Multi-Threaded HTTP Server & REST API for Etsy POD Forge (v2.6.0).
+"""Hardened Multi-Threaded HTTP Server & REST API for Etsy POD Forge (v2.7.0).
 
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 100% Python Standard Library (`http.server`, `urllib`, `json`, `threading`, `zipfile`) + Pillow.
@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from . import __version__
 from .canvas_generator import CanvasConfig, CanvasGenerator
-from .listing_synthesizer import CADRE_SPECS, VALID_CADRES, ProfitMetrics, synthesize_listing
+from .listing_synthesizer import CADRE_SPECS, VALID_CADRES, ProfitMetrics, compare_cadre_margins, synthesize_listing
 from .mcp_server import MCP_TOOLS_DEFINITIONS
 from .mockup_engine import MockupConfig, MockupEngine
 from .prompt_vault import get_all_prompts, get_prompts_by_cadre, search_prompts
@@ -768,6 +768,28 @@ class ForgeRequestHandler(BaseHTTPRequestHandler):
                     offsite_ads_rate=ads_rate,
                 )
                 self._send_json(200, {"success": True, "profit": metrics.to_dict()})
+                return
+
+            if path == "/api/compare-margins":
+                overrides = payload.get("retail_overrides", None)
+                if overrides is not None and not isinstance(overrides, dict):
+                    raise ValidationError("Field 'retail_overrides' must be an object.")
+                ship_in = _validate_float(payload.get("shipping_charged"), "shipping_charged", default=0.0) or 0.0
+                ads_rate = _validate_float(payload.get("offsite_ads_rate"), "offsite_ads_rate", default=0.0, max_val=0.5) or 0.0
+                prod = payload.get("production_cost", None)
+                if prod is not None:
+                    prod = _validate_float(prod, "production_cost")
+                ship_out = payload.get("shipping_cost", None)
+                if ship_out is not None:
+                    ship_out = _validate_float(ship_out, "shipping_cost")
+                table = compare_cadre_margins(
+                    retail_overrides=overrides,
+                    production_cost=prod,
+                    shipping_charged=ship_in,
+                    shipping_cost=ship_out,
+                    offsite_ads_rate=ads_rate,
+                )
+                self._send_json(200, {"success": True, **table})
                 return
 
             if path == "/api/export-kit":
